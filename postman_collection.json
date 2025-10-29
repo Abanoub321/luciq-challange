@@ -1,0 +1,638 @@
+{
+  "info": {
+    "name": "Rails Chat System API",
+    "description": "A comprehensive chat system API built with Rails 8.1, featuring applications, chats, and messages with UUID-based addressing.",
+    "version": "1.0.0",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:3000/api/v1",
+      "type": "string"
+    },
+    {
+      "key": "application_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "chat_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "message_id",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Applications",
+      "description": "Manage chat applications",
+      "item": [
+        {
+          "name": "Create Application",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"application\": {\n    \"name\": \"My Chat Application\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/applications",
+              "host": ["{{base_url}}"],
+              "path": ["applications"]
+            },
+            "description": "Create a new chat application. Returns a UUID that serves as the application identifier."
+          },
+          "response": [
+            {
+              "name": "Success Response",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"application\": {\n    \"name\": \"My Chat Application\"\n  }\n}"
+                },
+                "url": {
+                  "raw": "{{base_url}}/applications",
+                  "host": ["{{base_url}}"],
+                  "path": ["applications"]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"data\": {\n    \"id\": \"550e8400-e29b-41d4-a716-446655440000\",\n    \"name\": \"My Chat Application\",\n    \"chats_count\": 0,\n    \"created_at\": \"2024-01-15T10:30:00.000Z\",\n    \"updated_at\": \"2024-01-15T10:30:00.000Z\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "List Applications",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/applications",
+              "host": ["{{base_url}}"],
+              "path": ["applications"]
+            },
+            "description": "Get all applications"
+          },
+          "response": [
+            {
+              "name": "Success Response",
+              "originalRequest": {
+                "method": "GET",
+                "url": {
+                  "raw": "{{base_url}}/applications",
+                  "host": ["{{base_url}}"],
+                  "path": ["applications"]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"data\": [\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"name\": \"My Chat Application\",\n      \"chats_count\": 2,\n      \"created_at\": \"2024-01-15T10:30:00.000Z\",\n      \"updated_at\": \"2024-01-15T10:30:00.000Z\"\n    }\n  ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "Get Application",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/applications/{{application_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["applications", "{{application_id}}"]
+            },
+            "description": "Get a specific application by UUID"
+          },
+          "response": [
+            {
+              "name": "Success Response",
+              "originalRequest": {
+                "method": "GET",
+                "url": {
+                  "raw": "{{base_url}}/applications/{{application_id}}",
+                  "host": ["{{base_url}}"],
+                  "path": ["applications", "{{application_id}}"]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"data\": {\n    \"id\": \"550e8400-e29b-41d4-a716-446655440000\",\n    \"name\": \"My Chat Application\",\n    \"chats_count\": 2,\n    \"created_at\": \"2024-01-15T10:30:00.000Z\",\n    \"updated_at\": \"2024-01-15T10:30:00.000Z\"\n  }\n}"
+            },
+            {
+              "name": "Not Found",
+              "originalRequest": {
+                "method": "GET",
+                "url": {
+                  "raw": "{{base_url}}/applications/{{application_id}}",
+                  "host": ["{{base_url}}"],
+                  "path": ["applications", "{{application_id}}"]
+                }
+              },
+              "status": "Not Found",
+              "code": 404,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"error\": \"Resource not found\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Update Application",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"application\": {\n    \"name\": \"Updated Chat Application\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/applications/{{application_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["applications", "{{application_id}}"]
+            },
+            "description": "Update an application's name"
+          },
+          "response": [
+            {
+              "name": "Success Response",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"application\": {\n    \"name\": \"Updated Chat Application\"\n  }\n}"
+                },
+                "url": {
+                  "raw": "{{base_url}}/applications/{{application_id}}",
+                  "host": ["{{base_url}}"],
+                  "path": ["applications", "{{application_id}}"]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"data\": {\n    \"id\": \"550e8400-e29b-41d4-a716-446655440000\",\n    \"name\": \"Updated Chat Application\",\n    \"chats_count\": 2,\n    \"created_at\": \"2024-01-15T10:30:00.000Z\",\n    \"updated_at\": \"2024-01-15T10:35:00.000Z\"\n  }\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chats",
+      "description": "Manage chats within applications",
+      "item": [
+        {
+          "name": "Create Chat",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{base_url}}/applications/{{application_id}}/chats",
+              "host": ["{{base_url}}"],
+              "path": ["applications", "{{application_id}}", "chats"]
+            },
+            "description": "Create a new chat in an application. Chat numbers are auto-incremented starting from 1."
+          },
+          "response": [
+            {
+              "name": "Success Response",
+              "originalRequest": {
+                "method": "POST",
+                "url": {
+                  "raw": "{{base_url}}/applications/{{application_id}}/chats",
+                  "host": ["{{base_url}}"],
+                  "path": ["applications", "{{application_id}}", "chats"]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"data\": {\n    \"id\": \"a1b2c3d4-e5f6-7890-abcd-ef1234567890\",\n    \"number\": 1,\n    \"messages_count\": 0,\n    \"created_at\": \"2024-01-15T10:30:00.000Z\",\n    \"updated_at\": \"2024-01-15T10:30:00.000Z\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "List Chats",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/applications/{{application_id}}/chats",
+              "host": ["{{base_url}}"],
+              "path": ["applications", "{{application_id}}", "chats"]
+            },
+            "description": "Get all chats for an application, ordered by chat number"
+          },
+          "response": [
+            {
+              "name": "Success Response",
+              "originalRequest": {
+                "method": "GET",
+                "url": {
+                  "raw": "{{base_url}}/applications/{{application_id}}/chats",
+                  "host": ["{{base_url}}"],
+                  "path": ["applications", "{{application_id}}", "chats"]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"data\": [\n    {\n      \"id\": \"a1b2c3d4-e5f6-7890-abcd-ef1234567890\",\n      \"number\": 1,\n      \"messages_count\": 3,\n      \"created_at\": \"2024-01-15T10:30:00.000Z\",\n      \"updated_at\": \"2024-01-15T10:30:00.000Z\"\n    },\n    {\n      \"id\": \"b2c3d4e5-f6g7-8901-bcde-f23456789012\",\n      \"number\": 2,\n      \"messages_count\": 1,\n      \"created_at\": \"2024-01-15T10:35:00.000Z\",\n      \"updated_at\": \"2024-01-15T10:35:00.000Z\"\n    }\n  ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "Get Chat",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/applications/{{application_id}}/chats/{{chat_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["applications", "{{application_id}}", "chats", "{{chat_id}}"]
+            },
+            "description": "Get a specific chat by UUID"
+          },
+          "response": [
+            {
+              "name": "Success Response",
+              "originalRequest": {
+                "method": "GET",
+                "url": {
+                  "raw": "{{base_url}}/applications/{{application_id}}/chats/{{chat_id}}",
+                  "host": ["{{base_url}}"],
+                  "path": ["applications", "{{application_id}}", "chats", "{{chat_id}}"]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"data\": {\n    \"id\": \"a1b2c3d4-e5f6-7890-abcd-ef1234567890\",\n    \"number\": 1,\n    \"messages_count\": 3,\n    \"created_at\": \"2024-01-15T10:30:00.000Z\",\n    \"updated_at\": \"2024-01-15T10:30:00.000Z\"\n  }\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Messages",
+      "description": "Manage messages within chats",
+      "item": [
+        {
+          "name": "Create Message",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"message\": {\n    \"body\": \"Hello, this is a test message!\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/applications/{{application_id}}/chats/{{chat_id}}/messages",
+              "host": ["{{base_url}}"],
+              "path": ["applications", "{{application_id}}", "chats", "{{chat_id}}", "messages"]
+            },
+            "description": "Create a new message in a chat. Message numbers are auto-incremented starting from 1."
+          },
+          "response": [
+            {
+              "name": "Success Response",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"message\": {\n    \"body\": \"Hello, this is a test message!\"\n  }\n}"
+                },
+                "url": {
+                  "raw": "{{base_url}}/applications/{{application_id}}/chats/{{chat_id}}/messages",
+                  "host": ["{{base_url}}"],
+                  "path": ["applications", "{{application_id}}", "chats", "{{chat_id}}", "messages"]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"data\": {\n    \"id\": \"c3d4e5f6-g7h8-9012-cdef-345678901234\",\n    \"number\": 1,\n    \"body\": \"Hello, this is a test message!\",\n    \"created_at\": \"2024-01-15T10:30:00.000Z\",\n    \"updated_at\": \"2024-01-15T10:30:00.000Z\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "List Messages",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/applications/{{application_id}}/chats/{{chat_id}}/messages",
+              "host": ["{{base_url}}"],
+              "path": ["applications", "{{application_id}}", "chats", "{{chat_id}}", "messages"]
+            },
+            "description": "Get all messages in a chat, ordered by message number"
+          },
+          "response": [
+            {
+              "name": "Success Response",
+              "originalRequest": {
+                "method": "GET",
+                "url": {
+                  "raw": "{{base_url}}/applications/{{application_id}}/chats/{{chat_id}}/messages",
+                  "host": ["{{base_url}}"],
+                  "path": ["applications", "{{application_id}}", "chats", "{{chat_id}}", "messages"]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"data\": [\n    {\n      \"id\": \"c3d4e5f6-g7h8-9012-cdef-345678901234\",\n      \"number\": 1,\n      \"body\": \"Hello, this is a test message!\",\n      \"created_at\": \"2024-01-15T10:30:00.000Z\",\n      \"updated_at\": \"2024-01-15T10:30:00.000Z\"\n    },\n    {\n      \"id\": \"d4e5f6g7-h8i9-0123-defg-456789012345\",\n      \"number\": 2,\n      \"body\": \"This is another message.\",\n      \"created_at\": \"2024-01-15T10:31:00.000Z\",\n      \"updated_at\": \"2024-01-15T10:31:00.000Z\"\n    }\n  ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "Get Message",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/applications/{{application_id}}/chats/{{chat_id}}/messages/{{message_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["applications", "{{application_id}}", "chats", "{{chat_id}}", "messages", "{{message_id}}"]
+            },
+            "description": "Get a specific message by UUID"
+          },
+          "response": [
+            {
+              "name": "Success Response",
+              "originalRequest": {
+                "method": "GET",
+                "url": {
+                  "raw": "{{base_url}}/applications/{{application_id}}/chats/{{chat_id}}/messages/{{message_id}}",
+                  "host": ["{{base_url}}"],
+                  "path": ["applications", "{{application_id}}", "chats", "{{chat_id}}", "messages", "{{message_id}}"]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"data\": {\n    \"id\": \"c3d4e5f6-g7h8-9012-cdef-345678901234\",\n    \"number\": 1,\n    \"body\": \"Hello, this is a test message!\",\n    \"created_at\": \"2024-01-15T10:30:00.000Z\",\n    \"updated_at\": \"2024-01-15T10:30:00.000Z\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Search Messages",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/applications/{{application_id}}/chats/{{chat_id}}/messages/search?q=hello",
+              "host": ["{{base_url}}"],
+              "path": ["applications", "{{application_id}}", "chats", "{{chat_id}}", "messages", "search"],
+              "query": [
+                {
+                  "key": "q",
+                  "value": "hello",
+                  "description": "Search query for message body content"
+                }
+              ]
+            },
+            "description": "Search messages in a chat by body content. Currently uses basic LIKE query, will be enhanced with Elasticsearch."
+          },
+          "response": [
+            {
+              "name": "Success Response",
+              "originalRequest": {
+                "method": "GET",
+                "url": {
+                  "raw": "{{base_url}}/applications/{{application_id}}/chats/{{chat_id}}/messages/search?q=hello",
+                  "host": ["{{base_url}}"],
+                  "path": ["applications", "{{application_id}}", "chats", "{{chat_id}}", "messages", "search"],
+                  "query": [
+                    {
+                      "key": "q",
+                      "value": "hello"
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"data\": {\n    \"query\": \"hello\",\n    \"total\": 1,\n    \"hits\": [\n      {\n        \"id\": \"c3d4e5f6-g7h8-9012-cdef-345678901234\",\n        \"number\": 1,\n        \"body\": \"Hello, this is a test message!\",\n        \"created_at\": \"2024-01-15T10:30:00.000Z\",\n        \"updated_at\": \"2024-01-15T10:30:00.000Z\"\n      }\n    ]\n  }\n}"
+            },
+            {
+              "name": "Bad Request - Missing Query",
+              "originalRequest": {
+                "method": "GET",
+                "url": {
+                  "raw": "{{base_url}}/applications/{{application_id}}/chats/{{chat_id}}/messages/search",
+                  "host": ["{{base_url}}"],
+                  "path": ["applications", "{{application_id}}", "chats", "{{chat_id}}", "messages", "search"]
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"error\": \"Query parameter \\\"q\\\" is required\"\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Health Check",
+      "description": "System health and status endpoints",
+      "item": [
+        {
+          "name": "Health Check",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "http://localhost:3000/up",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["up"]
+            },
+            "description": "Check if the application is running and healthy"
+          },
+          "response": [
+            {
+              "name": "Healthy",
+              "originalRequest": {
+                "method": "GET",
+                "url": {
+                  "raw": "http://localhost:3000/up",
+                  "protocol": "http",
+                  "host": ["localhost"],
+                  "port": "3000",
+                  "path": ["up"]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "text",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "text/html"
+                }
+              ],
+              "cookie": [],
+              "body": "OK"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// Auto-extract IDs from responses for use in subsequent requests",
+          "if (pm.response && pm.response.json() && pm.response.json().data) {",
+          "    const data = pm.response.json().data;",
+          "    ",
+          "    // Extract application ID",
+          "    if (data.id && pm.request.url.path.includes('applications') && !pm.request.url.path.includes('chats')) {",
+          "        pm.collectionVariables.set('application_id', data.id);",
+          "    }",
+          "    ",
+          "    // Extract chat ID",
+          "    if (data.id && pm.request.url.path.includes('chats') && !pm.request.url.path.includes('messages')) {",
+          "        pm.collectionVariables.set('chat_id', data.id);",
+          "    }",
+          "    ",
+          "    // Extract message ID",
+          "    if (data.id && pm.request.url.path.includes('messages') && !pm.request.url.path.includes('search')) {",
+          "        pm.collectionVariables.set('message_id', data.id);",
+          "    }",
+          "}"
+        ]
+      }
+    }
+  ]
+}
