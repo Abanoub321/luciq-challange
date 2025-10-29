@@ -15,23 +15,35 @@ module Api
       
       # POST /api/v1/applications/:application_id/chats/:chat_id/messages
       def create
-        # For now, we'll create the message synchronously
-        # Later we'll implement Redis-based numbering and async persistence
-        next_number = (@chat.messages.maximum(:number) || 0) + 1
-        
-        message = @chat.messages.build(
-          number: next_number,
-          body: message_params[:body]
+        idempotency_key = request.headers["Idempotency-Key"]
+
+        # Use Redis atomic counter for message numbering per chat
+        next_number = REDIS.incr(
+          RedisKeys.chat_message_counter(@application.id, @chat.number)
         )
-        
-        if message.save
-          # Update messages count
-          @chat.increment!(:messages_count)
-          
-          render_success(MessageSerializer.serialize(message), status: :created)
-        else
-          render_error(message.errors.full_messages.join(', '), status: :unprocessable_entity)
+
+        payload = { number: next_number }
+
+        stored, existing = Idempotency.ensure!(header_key: idempotency_key, response_payload: payload)
+        if !stored && existing
+          render_success(existing, status: :accepted)
+          return
         end
+
+        # Increment messages count delta in Redis for later sync
+        REDIS.incr(RedisKeys.chat_messages_count_delta(@application.id, @chat.number))
+
+        # For now, also persist synchronously to keep behavior until workers are added
+        message = @chat.messages.find_or_initialize_by(number: next_number)
+        if message.new_record?
+          message.body = message_params[:body]
+          message.save
+        end
+
+        # Store the response for idempotent retries
+        Idempotency.store!(header_key: idempotency_key, response_payload: payload)
+
+        render_success(payload, status: :accepted)
       end
       
       # GET /api/v1/applications/:application_id/chats/:chat_id/messages/:id
