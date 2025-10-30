@@ -13,7 +13,7 @@ class Idempotency
         [true, nil]
       else
         existing_json = REDIS.get(key)
-        [false, JSON.parse(existing_json) rescue nil]
+        [false, (JSON.parse(existing_json) rescue nil)]
       end
     end
 
