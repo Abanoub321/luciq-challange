@@ -33,12 +33,13 @@ module Api
         # Increment messages count delta in Redis for later sync
         REDIS.incr(RedisKeys.chat_messages_count_delta(@application.id, @chat.number))
 
-        # For now, also persist synchronously to keep behavior until workers are added
-        message = @chat.messages.find_or_initialize_by(number: next_number)
-        if message.new_record?
-          message.body = message_params[:body]
-          message.save
-        end
+        # Enqueue async persistence
+        PersistMessageJob.perform_later(
+          application_id: @application.id,
+          chat_number: @chat.number,
+          message_number: next_number,
+          body: message_params[:body]
+        )
 
         # Store the response for idempotent retries
         Idempotency.store!(header_key: idempotency_key, response_payload: payload)
