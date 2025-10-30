@@ -252,7 +252,7 @@
               {
                 "key": "Idempotency-Key",
                 "value": "{{idempotency_key}}",
-                "description": "Optional idempotency key to safely retry requests",
+                "description": "Optional idempotency key to safely retry requests. The 'idempotency_key' variable is randomly generated for each request via Pre-request Script.",
                 "disabled": true
               }
             ],
@@ -378,7 +378,7 @@
               {
                 "key": "Idempotency-Key",
                 "value": "{{idempotency_key}}",
-                "description": "Optional idempotency key to safely retry requests",
+                "description": "Optional idempotency key to safely retry requests. The 'idempotency_key' variable is randomly generated for each request via Pre-request Script.",
                 "disabled": true
               }
             ],
@@ -644,7 +644,9 @@
           "    if (data.id && pm.request.url.path.includes('messages') && !pm.request.url.path.includes('search')) {",
           "        pm.collectionVariables.set('message_id', data.id);",
           "    }",
-          "}"
+          "} ",
+          "// Randomly generate idempotency_key for each request:",
+          "pm.variables.set('idempotency_key', pm.variables.replaceIn('{{$guid}}'));"
         ]
       }
     }
