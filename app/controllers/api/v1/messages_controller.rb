@@ -55,22 +55,34 @@ module Api
       # GET /api/v1/applications/:application_id/chats/:chat_id/messages/search?q=...
       def search
         query = params[:q]
-        
         if query.blank?
           render_error('Query parameter "q" is required', status: :bad_request)
           return
         end
-        
-        # For now, we'll do a simple database search
-        # Later we'll implement Elasticsearch
-        messages = @chat.messages.where("body LIKE ?", "%#{query}%").order(:number)
-        
+        # Try Elasticsearch search; fallback to DB LIKE if errors
+        begin
+          Rails.logger.info("[ES] Attempting search for app_id=#{@application.id}, chat_number=#{@chat.number}, query=#{query}")
+          es_results = Message.search_messages(app_id: @application.id, chat_number: @chat.number, query: query)
+          
+          # Get total count from ES response
+          total = es_results.results.total rescue es_results.count rescue 0
+          
+          # Map ES result records to Message objects
+          message_ids = es_results.records.map(&:id)
+          hits = Message.where(id: message_ids).order(:number)
+          
+          Rails.logger.info("[ES] Found #{total} results, #{hits.count} messages loaded")
+        rescue => e
+          Rails.logger.warn("[ES] Search error: #{e.class}: #{e.message}; falling back to DB LIKE.")
+          Rails.logger.warn("[ES] Backtrace: #{e.backtrace.first(5).join("\n")}")
+          hits = @chat.messages.where("body LIKE ?", "%#{query}%").order(:number)
+          total = hits.count
+        end
         search_result = SearchResultSerializer.new(
           query: query,
-          total: messages.count,
-          hits: messages
+          total: total,
+          hits: hits
         )
-        
         render_success(search_result.as_json)
       end
       
