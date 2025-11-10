@@ -14,7 +14,7 @@ gem "sidekiq"
 gem "redis", "~> 5.0"
 
 # Search
-gem "elasticsearch", "~> 8.0"
+gem "elasticsearch", "~> 8.19"
 gem "elasticsearch-model", "~> 8.0"
 
 # Windows does not include zoneinfo files, so bundle the tzinfo-data gem
